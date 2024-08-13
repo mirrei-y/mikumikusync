@@ -115,6 +115,11 @@ main {
             display: none;
         }
     }
+
+    & > * {
+        margin-inline: auto !important;
+        max-width: 1000px;
+    }
 }
 nav {
     position: sticky;
