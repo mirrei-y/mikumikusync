@@ -9,7 +9,7 @@ export default defineConfig(async () => ({
     rollupOptions: {
       input: {
         controller: "./src/controller.html",
-        viewer: "./src/viewer.html",
+        player: "./src/player.html",
       },
     },
   },

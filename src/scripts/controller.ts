@@ -3,13 +3,13 @@ import { exit } from "@tauri-apps/api/process";
 import { invoke } from "@tauri-apps/api/tauri";
 import { WebviewWindow } from "@tauri-apps/api/window";
 import "./controller/tooltip";
-import { viewerElementTemplate } from "./controller/viewer";
+import { playerElementTemplate } from "./controller/dom";
 import { registerSlider, updateSlider } from "./controller/slider";
 
 invoke("set_shadow");
 
-const viewersElement = document.querySelector("main ul")!;
-const globalRange = document.querySelector<HTMLInputElement>("footer input[type=range]")!;
+const playersElement = document.querySelector("main ul")!;
+const globalSlider = document.querySelector<HTMLInputElement>("footer input[type=range]")!;
 
 let states: Record<string, {
     currentTime: number;
@@ -28,64 +28,64 @@ function formatTime(time: number) {
 
 document.querySelector<HTMLButtonElement>("nav .close")!.onclick = () => exit(0);
 document.querySelector<HTMLButtonElement>("#add")!.onclick = async () => {
-    const viewerId = (Math.max(0, ...Object.keys(states).map(s => parseInt(s))) + 1).toString();
-    states[viewerId] = {
+    const playerId = (Math.max(0, ...Object.keys(states).map(s => parseInt(s))) + 1).toString();
+    states[playerId] = {
         currentTime: 0,
         duration: 0,
     };
 
-    const window = new WebviewWindow(viewerId, {
-        url: "viewer.html",
+    const window = new WebviewWindow(playerId, {
+        url: "player.html",
         decorations: false,
         minWidth: 640,
         minHeight: 480,
-        title: "MikuMikuSync Viewer"
+        title: "MikuMikuSync Player"
     });
     window.listen("tauri://destroyed", () => {
-        viewersElement.querySelector(`[data-id="${viewerId}"]`)?.remove();
-        delete states[viewerId];
+        playersElement.querySelector(`[data-id="${playerId}"]`)?.remove();
+        delete states[playerId];
     });
     window.listen("tauri://window-created", async () => {
         invoke("set_play_time", { time: getCurrentTime() });
         invoke("set_play_state", { state: playBtn.classList.contains("state-on") });
     });
 
-    const viewerElement = viewerElementTemplate.cloneNode(true) as HTMLElement;
+    const playerElement = playerElementTemplate.cloneNode(true) as HTMLElement;
 
     // NOTE: 下準備
-    viewerElement.dataset.id = viewerId;
-    viewerElement.querySelectorAll<HTMLInputElement>("input[type=range]").forEach(r => registerSlider(r));
+    playerElement.dataset.id = playerId;
+    playerElement.querySelectorAll<HTMLInputElement>("input[type=range]").forEach(r => registerSlider(r));
 
     // NOTE: プレイヤーのボタン
-    viewerElement.querySelector("button.details")?.addEventListener("click", async () => {
-        viewerElement.querySelector("button.details")?.classList.toggle("state-on");
-        viewerElement.classList.toggle("opened-details");
+    playerElement.querySelector("button.details")?.addEventListener("click", async () => {
+        playerElement.querySelector("button.details")?.classList.toggle("state-on");
+        playerElement.classList.toggle("opened-details");
     });
-    viewerElement.querySelector("button.mute")?.addEventListener("click", async () => {
-        viewerElement.querySelector("button.mute")?.classList.toggle("state-on");
-        window.emit("mute_state", viewerElement.querySelector("button.mute")?.classList.contains("state-on"));
+    playerElement.querySelector("button.mute")?.addEventListener("click", async () => {
+        playerElement.querySelector("button.mute")?.classList.toggle("state-on");
+        window.emit("mute_state", playerElement.querySelector("button.mute")?.classList.contains("state-on"));
     });
-    viewerElement.querySelector("button.fullscreen")?.addEventListener("click", async () => {
-        viewerElement.querySelector("button.fullscreen")?.classList.toggle("state-on");
+    playerElement.querySelector("button.fullscreen")?.addEventListener("click", async () => {
+        playerElement.querySelector("button.fullscreen")?.classList.toggle("state-on");
         window.setFullscreen(!await window.isFullscreen());
     });
-    viewerElement.querySelector("button.close")?.addEventListener("click", () => window.close());
+    playerElement.querySelector("button.close")?.addEventListener("click", () => window.close());
 
     // NOTE: フィルタのスライダー
     function refreshFilter() {
         window.emit("filter", {
-            brightness: parseFloat(viewerElement.querySelector<HTMLInputElement>("input.brightness")!.value),
-            contrast: parseFloat(viewerElement.querySelector<HTMLInputElement>("input.contrast")!.value),
-            saturate: parseFloat(viewerElement.querySelector<HTMLInputElement>("input.saturate")!.value),
+            brightness: parseFloat(playerElement.querySelector<HTMLInputElement>("input.brightness")!.value),
+            contrast: parseFloat(playerElement.querySelector<HTMLInputElement>("input.contrast")!.value),
+            saturate: parseFloat(playerElement.querySelector<HTMLInputElement>("input.saturate")!.value),
         });
     }
-    viewerElement.querySelectorAll<HTMLInputElement>("aside input")?.forEach(i => {
+    playerElement.querySelectorAll<HTMLInputElement>("aside input")?.forEach(i => {
         i.addEventListener("input", refreshFilter);
         i.addEventListener("change", refreshFilter);
     });
 
     // NOTE: フィルタのリセットボタン
-    viewerElement.querySelectorAll("button.filter-reset").forEach(b => b.addEventListener("click", () => {
+    playerElement.querySelectorAll("button.filter-reset").forEach(b => b.addEventListener("click", () => {
         if (b.previousElementSibling instanceof HTMLInputElement) {
             b.previousElementSibling.value = b.previousElementSibling.dataset.default ?? "";
             updateSlider(b.previousElementSibling);
@@ -94,7 +94,7 @@ document.querySelector<HTMLButtonElement>("#add")!.onclick = async () => {
     }));
 
     // NOTE: 追加
-    viewersElement.appendChild(viewerElement);
+    playersElement.appendChild(playerElement);
 };
 
 // NOTE: 再生ボタン処理
@@ -102,8 +102,8 @@ const playBtn = document.querySelector<HTMLButtonElement>("#playBtn")!;
 playBtn.addEventListener("click", () => !playBtn.classList.contains("state-on") ? play() : pause());
 
 // NOTE: スライダー処理
-globalRange.addEventListener("input", () => {
-    invoke("set_play_time", { time: parseFloat(globalRange.value) });
+globalSlider.addEventListener("input", () => {
+    invoke("set_play_time", { time: parseFloat(globalSlider.value) });
     invoke("set_play_state", { state: playBtn.classList.contains("state-on") });
 });
 
@@ -128,7 +128,7 @@ function pause() {
     invoke("set_play_state", { state: false });
 }
 
-// NOTE: ビューアからの通知処理
+// NOTE: プレイヤーからの状態通知処理
 event.listen("notify_media_path", evt => {
     const [id, path] = (evt.payload as string).split(",");
 
@@ -136,7 +136,7 @@ event.listen("notify_media_path", evt => {
         title: "MikuMikuSync"
     });
 
-    viewersElement.querySelector(`[data-id="${id}"] .path`)!.textContent = path === "" ? "ファイルが読み込まれていません" : path;
+    playersElement.querySelector(`[data-id="${id}"] .path`)!.textContent = path === "" ? "ファイルが読み込まれていません" : path;
 
     invoke("set_play_time", { time: getCurrentTime() });
     invoke("set_play_state", { state: playBtn.classList.contains("state-on") });
@@ -148,16 +148,16 @@ event.listen("notify_time", evt => {
         duration: parseFloat(duration),
     };
 
-    const viewerRange = document.querySelector<HTMLInputElement>(`[data-id="${id}"] input[type=range]`)!;
-    viewerRange.value = current;
-    viewerRange.max = duration;
-    globalRange.value = getCurrentTime().toString();
-    globalRange.max = getDuration().toString();
-    updateSlider(viewerRange);
-    updateSlider(globalRange);
+    const playerSlider = document.querySelector<HTMLInputElement>(`[data-id="${id}"] input[type=range]`)!;
+    playerSlider.value = current;
+    playerSlider.max = duration;
+    globalSlider.value = getCurrentTime().toString();
+    globalSlider.max = getDuration().toString();
+    updateSlider(playerSlider);
+    updateSlider(globalSlider);
 
-    const viewerTime = document.querySelector<HTMLInputElement>(`[data-id="${id}"] .time`)!;
-    viewerTime.textContent = `${formatTime(states[id].currentTime)} / ${formatTime(states[id].duration)}`;
+    const playerTime = document.querySelector<HTMLInputElement>(`[data-id="${id}"] .time`)!;
+    playerTime.textContent = `${formatTime(states[id].currentTime)} / ${formatTime(states[id].duration)}`;
     const globalTime = document.querySelector<HTMLInputElement>(`footer .time`)!;
     globalTime.textContent = `${formatTime(getCurrentTime())} / ${formatTime(getDuration())}`;
 });

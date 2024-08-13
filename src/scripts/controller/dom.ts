@@ -1,4 +1,4 @@
-export const viewerElementTemplate = new DOMParser().parseFromString(`
+export const playerElementTemplate = new DOMParser().parseFromString(`
     <li>
         <span class="path">ファイルが読み込まれていません</span>
         <div class="state">
