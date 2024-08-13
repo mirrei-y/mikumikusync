@@ -69,18 +69,19 @@ document.querySelector<HTMLButtonElement>("#add")!.onclick = async () => {
                     <path d="M3 3l18 18" />
                 </svg>
             </button>
-            <button class="fullscreen has-state" data-tooltip="フルスクリーンを切り替えます">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="icon">
+            <button class="fullscreen has-state" data-tooltip="フルスクリーン状態を切り替えます">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="icon state-on">
                     <path d="M4 8v-2a2 2 0 0 1 2 -2h2" />
                     <path d="M4 16v2a2 2 0 0 0 2 2h2" />
                     <path d="M16 4h2a2 2 0 0 1 2 2v2" />
                     <path d="M16 20h2a2 2 0 0 0 2 -2v-2" />
                 </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="icon state-on">
-                    <path d="M15 19v-2a2 2 0 0 1 2 -2h2" />
-                    <path d="M15 5v2a2 2 0 0 0 2 2h2" />
-                    <path d="M5 15h2a2 2 0 0 1 2 2v2" />
-                    <path d="M5 9h2a2 2 0 0 0 2 -2v-2" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="icon">
+                    <path d="M4 8v-2c0 -.551 .223 -1.05 .584 -1.412" />
+                    <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+                    <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+                    <path d="M16 20h2c.545 0 1.04 -.218 1.4 -.572" />
+                    <path d="M3 3l18 18" />
                 </svg>
             </button>
             <button class="close" data-tooltip="プレイヤーを閉じます">
