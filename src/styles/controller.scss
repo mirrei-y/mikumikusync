@@ -28,6 +28,7 @@ main {
     ul {
         margin: 0px;
         padding: 0px;
+        list-style: none;
     }
 
     li {
@@ -77,11 +78,6 @@ main {
             grid-row: 1 / 3;
 
             display: flex;
-
-            svg.icon {
-                fill: none;
-                stroke: currentColor;
-            }
         }
     }
 }
@@ -111,9 +107,12 @@ footer {
     button {
         display: flex;
 
-        svg {
+        svg.icon {
             width: 2em;
             height: 2em;
+
+            fill: currentColor;
+            stroke: none;
         }
     }
 
