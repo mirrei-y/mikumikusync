@@ -102,7 +102,8 @@ document.querySelector<HTMLButtonElement>("#add")!.onclick = async () => {
     });
     viewerElement.querySelector("button.close")?.addEventListener("click", () => window.close());
     viewersElement.appendChild(viewerElement);
-    registerRange(viewerElement.querySelector("input[type=range]")!);
+
+    viewerElement.querySelectorAll<HTMLInputElement>("input[type=range]").forEach(r => registerSlider(r));
 };
 
 // NOTE: スライダーの描画処理
@@ -111,15 +112,16 @@ function updateSlider(range: HTMLInputElement) {
     if (isNaN(p)) p = 0;
     range.style.background = `linear-gradient(to right, var(--foreground-color) ${p}%, var(--background-color) ${p}%)`;
 }
-function registerRange(range: HTMLInputElement) {
+function registerSlider(range: HTMLInputElement) {
     range.addEventListener("input", () => {
         updateSlider(range);
         invoke("set_play_time", { time: parseFloat(range.value) });
         invoke("set_play_state", { state: playBtn.classList.contains("state-on") });
     });
+    if (range.dataset.default) range.value = range.dataset.default;
     updateSlider(range);
 }
-document.querySelectorAll<HTMLInputElement>("input[type=range]").forEach(r => registerRange(r));
+document.querySelectorAll<HTMLInputElement>("input[type=range]").forEach(r => registerSlider(r));
 
 // NOTE: 再生ボタン処理
 const playBtn = document.querySelector<HTMLButtonElement>("#playBtn")!;
