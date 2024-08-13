@@ -121,16 +121,36 @@ document.querySelectorAll<HTMLInputElement>("input[type=range]").forEach(r => re
 
 // NOTE: 再生ボタン処理
 const playBtn = document.querySelector<HTMLButtonElement>("#playBtn")!;
-playBtn.addEventListener("click", () => {
-    playBtn.classList.toggle("state-on");
+playBtn.addEventListener("click", () => !playBtn.classList.contains("state-on") ? play() : pause());
 
+// NOTE: メディア関連
+navigator.mediaSession.setActionHandler("play", play);
+navigator.mediaSession.setActionHandler("pause", pause);
+navigator.mediaSession.setActionHandler("previoustrack", () => { });
+navigator.mediaSession.setActionHandler("nexttrack", () => { });
+navigator.mediaSession.setActionHandler("seekbackward", () => { });
+navigator.mediaSession.setActionHandler("seekforward", () => { });
+navigator.mediaSession.setActionHandler("seekto", () => { });
+function play() {
+    playBtn.classList.add("state-on");
+    navigator.mediaSession.playbackState = "playing";
     invoke("set_play_time", { time: getCurrentTime() });
-    invoke("set_play_state", { state: playBtn.classList.contains("state-on") });
-});
+    invoke("set_play_state", { state: true });
+}
+function pause() {
+    playBtn.classList.remove("state-on");
+    navigator.mediaSession.playbackState = "paused";
+    invoke("set_play_time", { time: getCurrentTime() });
+    invoke("set_play_state", { state: false });
+}
 
 // NOTE: ビューアからの通知処理
 event.listen("notify_media_path", evt => {
     const [id, path] = (evt.payload as string).split(",");
+
+    navigator.mediaSession.metadata = new MediaMetadata({
+        title: "MikuMikuSync"
+    });
 
     viewersElement.querySelector(`[data-id="${id}"] .path`)!.textContent = path === "" ? "ファイルが読み込まれていません" : path;
 

@@ -11,6 +11,19 @@ const video = document.querySelector<HTMLVideoElement>("video")!;
 // NOTE: 定期的にメディア状態をコントローラーに通知
 setInterval(() => invoke("notify_time", { time: video.currentTime ?? 0, duration: isNaN(video.duration) ? 0 : video.duration }), 100);
 
+// NOTE: OS のメディア操作を無効化
+navigator.mediaSession.metadata = null;
+navigator.mediaSession.playbackState = "none";
+navigator.mediaSession.setActionHandler("play", () => { });
+navigator.mediaSession.setActionHandler("pause", () => { });
+navigator.mediaSession.setActionHandler("previoustrack", () => { });
+navigator.mediaSession.setActionHandler("nexttrack", () => { });
+navigator.mediaSession.setActionHandler("seekbackward", () => { });
+navigator.mediaSession.setActionHandler("seekforward", () => { });
+navigator.mediaSession.setActionHandler("seekto", () => { });
+video.addEventListener("play", () => navigator.mediaSession.playbackState = "none");
+video.addEventListener("pause", () => navigator.mediaSession.playbackState = "none");
+
 document.body.addEventListener("dragover", evt => evt.preventDefault());
 appWindow.onFileDropEvent(async evt => {
     // NOTE: すでにファイルがドロップされたなら、拒否
