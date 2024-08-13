@@ -4,6 +4,7 @@ import { invoke } from "@tauri-apps/api/tauri";
 import { WebviewWindow } from "@tauri-apps/api/window";
 import "./controller/tooltip";
 import { viewerElementTemplate } from "./controller/viewer";
+import { registerSlider, updateSlider } from "./controller/slider";
 
 invoke("set_shadow");
 
@@ -51,7 +52,9 @@ document.querySelector<HTMLButtonElement>("#add")!.onclick = async () => {
 
     const viewerElement = viewerElementTemplate.cloneNode(true) as HTMLElement;
 
+    // NOTE: 下準備
     viewerElement.dataset.id = viewerId;
+    viewerElement.querySelectorAll<HTMLInputElement>("input[type=range]").forEach(r => registerSlider(r));
 
     // NOTE: プレイヤーのボタン
     viewerElement.querySelector("button.details")?.addEventListener("click", async () => {
@@ -90,25 +93,9 @@ document.querySelector<HTMLButtonElement>("#add")!.onclick = async () => {
         }
     }));
 
+    // NOTE: 追加
     viewersElement.appendChild(viewerElement);
-
-    viewerElement.querySelectorAll<HTMLInputElement>("input[type=range]").forEach(r => registerSlider(r));
 };
-
-// NOTE: スライダーの描画処理
-function updateSlider(range: HTMLInputElement) {
-    let p = parseFloat(range.value) / parseFloat(range.max) * 100;
-    if (isNaN(p)) p = 0;
-    range.style.background = `linear-gradient(to right, var(--foreground-color) ${p}%, var(--background-color) ${p}%)`;
-}
-function registerSlider(range: HTMLInputElement) {
-    range.addEventListener("input", () => {
-        updateSlider(range);
-    });
-    if (range.dataset.default) range.value = range.dataset.default;
-    updateSlider(range);
-}
-document.querySelectorAll<HTMLInputElement>("input[type=range]").forEach(r => registerSlider(r));
 
 // NOTE: 再生ボタン処理
 const playBtn = document.querySelector<HTMLButtonElement>("#playBtn")!;
