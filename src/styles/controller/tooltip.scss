@@ -1,0 +1,22 @@
+.tooltip {
+    position: absolute;
+
+    background-color: #00000090;
+    color: #ffffff;
+    backdrop-filter: blur(3px);
+    border-radius: 0.5em;
+
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.5em 1em;
+
+    transition: 200ms;
+
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+
+    &:not(.show) {
+        opacity: 0;
+    }
+}

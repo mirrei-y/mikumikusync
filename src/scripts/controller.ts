@@ -2,6 +2,7 @@ import { event } from "@tauri-apps/api";
 import { exit } from "@tauri-apps/api/process";
 import { invoke } from "@tauri-apps/api/tauri";
 import { WebviewWindow } from "@tauri-apps/api/window";
+import "./controller/tooltip";
 
 invoke("set_shadow");
 
@@ -55,7 +56,7 @@ document.querySelector<HTMLButtonElement>("#add")!.onclick = async () => {
                 <span class="time">0:00 / 0:00</span>
             </div>
 
-            <button class="mute has-state">
+            <button class="mute has-state" data-tooltip="ミュート状態を切り替えます">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="icon">
                     <path d="M15 8a5 5 0 0 1 0 8" />
                     <path d="M17.7 5a9 9 0 0 1 0 14" />
@@ -68,7 +69,7 @@ document.querySelector<HTMLButtonElement>("#add")!.onclick = async () => {
                     <path d="M3 3l18 18" />
                 </svg>
             </button>
-            <button class="fullscreen has-state">
+            <button class="fullscreen has-state" data-tooltip="フルスクリーンを切り替えます">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="icon">
                     <path d="M4 8v-2a2 2 0 0 1 2 -2h2" />
                     <path d="M4 16v2a2 2 0 0 0 2 2h2" />
@@ -82,7 +83,7 @@ document.querySelector<HTMLButtonElement>("#add")!.onclick = async () => {
                     <path d="M5 9h2a2 2 0 0 0 2 -2v-2" />
                 </svg>
             </button>
-            <button class="close">
+            <button class="close" data-tooltip="プレイヤーを閉じます">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="icon">
                     <path d="M18 6l-12 12" />
                     <path d="M6 6l12 12" />
