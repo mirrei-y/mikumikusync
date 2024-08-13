@@ -60,6 +60,14 @@ appWindow.onFileDropEvent(async evt => {
     }
 });
 
+
+event.listen<{
+    brightness: number;
+    contrast: number;
+    saturate: number;
+}>("filter", evt => {
+    video.style.filter = `brightness(${evt.payload.brightness}) contrast(${evt.payload.contrast}) saturate(${evt.payload.saturate})`;
+});
 event.listen("mute_state", evt => {
     video.muted = !!evt.payload;
 });
