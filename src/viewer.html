@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+    <head>
+        <meta name="viewport" content="width=device-width">
+        <meta charset="utf-8">
+        <title>MikuMikuSync Viewer</title>
+        <link rel="stylesheet" href="styles/viewer.scss">
+        <script type="module" src="scripts/viewer.ts"></script>
+    </head>
+    <body>
+        <video></video>
+        <div id="drag-region" data-tauri-drag-region="default">
+
+        </div>
+        <div id="drop-region" class="show">
+            <div class="logo">
+                <img src="/logo.png" alt="">
+                <span>MikuMikuSync</span>
+                <span>Syncing Video Player</span>
+            </div>
+            <div>
+                <p>ここにメディアをドロップしてください。</p>
+            </div>
+            <div>
+                <p>このウィンドウは、コントローラーからのみ制御できます。</p>
+            </div>
+        </div>
+        <div id="drop-region-loading">
+            <p>メディアを読み込んでいます…</p>
+        </div>
+        <div id="drop-region-error">
+            <p>このファイルは読み込めません。</p>
+            <p>再生可能なメディアでないか、対応していない形式です。</p>
+        </div>
+    </body>
+</html>

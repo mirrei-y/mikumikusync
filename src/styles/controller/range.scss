@@ -1,0 +1,30 @@
+input[type=range] {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    margin: 0px;
+
+    height: 1em;
+    border-radius: 1e9px;
+
+    --background-color: #5b9ab380;
+    --foreground-color: #066a91;
+
+    @media (prefers-color-scheme: dark) {
+        --foreground-color: #20c0ff;
+    }
+
+    &::-webkit-slider-runnable-track {
+        height: 8px;
+        border-radius: 8px;
+    }
+
+    &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 0px;
+        width: 0px;
+    }
+}

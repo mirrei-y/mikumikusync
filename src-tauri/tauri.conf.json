@@ -1,0 +1,68 @@
+{
+    "build": {
+        "beforeDevCommand": "pnpm dev",
+        "beforeBuildCommand": "pnpm build",
+        "devPath": "http://localhost:1420/",
+        "distDir": "../dist"
+    },
+    "package": {
+        "productName": "MikuMikuSync",
+        "version": "1.0.0"
+    },
+    "tauri": {
+        "allowlist": {
+            "dialog": {
+                "all": true
+            },
+            "window": {
+                "create": true,
+                "close": true,
+                "maximize": true,
+                "minimize": true,
+                "hide": true,
+                "startDragging": true,
+                "show": true,
+                "unmaximize": true,
+                "unminimize": true,
+                "setFullscreen": true
+            },
+            "process": {
+                "exit": true
+            },
+            "protocol": {
+                "asset": true,
+                "assetScope": [
+                    "**"
+                ]
+            }
+        },
+        "windows": [
+            {
+                "title": "MikuMikuSync",
+                "width": 800,
+                "height": 600,
+                "minWidth": 800,
+                "minHeight": 600,
+                "url": "controller.html",
+                "decorations": false
+            }
+        ],
+        "security": {
+            "csp": "default-src 'self' asset: https://asset.localhost"
+        },
+        "bundle": {
+            "active": true,
+            "targets": "all",
+            "identifier": "dev.mirrei.mikumikusync",
+            "publisher": "Yuiha Mirrei",
+            "copyright": "© 2024 Yuiha Mirrei",
+            "category": "Video",
+            "shortDescription": "Syncing Video Player",
+            "longDescription": "Syncing Video Player",
+            "icon": [
+                "icons/icon.png",
+                "icons/icon.ico"
+            ]
+        }
+    }
+}
